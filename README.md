@@ -2,7 +2,7 @@
 
 A Chrome extension for reviewing photos directly in Google Photos. Mark keepers and rejects, add star ratings, compare two photos and select your matches. Reviews stay in your browser.
 
-Current version: **0.4.11**.
+Current version: **0.5.0**.
 
 ## Install
 
@@ -12,6 +12,20 @@ Current version: **0.4.11**.
 4. Open Google Photos and click the extension icon to show the HUD.
 
 No server, API key or npm installation is needed to use it.
+
+## Prepare a photo and video batch on Mac
+
+If upgrading, first use Settings → Export reviews. Copy the extracted files into the same unpacked extension folder, keeping its path and Chrome profile. Reload the extension and refresh Photos. Removing the old extension can erase local reviews.
+
+1. Open a small Google Photos album, search result or grid. Choose your usual local review library. Clear unrelated native selections if you want a clean download.
+2. Expand **Photo & video batch**. Leave both dates blank for everything in scope, or set either inclusive boundary. Pick both media types, photos only or videos only. Review decisions and ratings do not filter this batch.
+3. **Loaded items only** checks rendered links, including items just outside the viewport. **Scroll through this view** also goes to the top and scans downward. Narrow the grid first for older trips. Scans are bounded and can miss items.
+4. Click **Preview batch**. Check the count and skipped items. **Select** adds the previewed matches to the native selection. Stop interrupts further work and keeps completed selections.
+5. Verify the Google Photos selection count, then use its own Download or Add to album controls. No file transfer starts from the extension.
+
+Dates come from readable item labels (English month names with a year, ISO dates or year-first Chinese dates). Missing or conflicting dates are skipped with a date filter. Both media types includes unclassified items. Single-type filters skip unknown types. If labels are missing, use a narrow album or search with blank dates and both types. The extension does not infer dates from the ordering of the grid.
+
+Videos using supported photo viewer links can be reviewed with the same decisions and stars. A/B comparison remains for still images. No video analysis, editing, automatic ranking or remote processing is included.
 
 ## Review photos
 
@@ -93,7 +107,7 @@ npm test
 npm run check
 ```
 
-**76 tests** and syntax checks pass. See [PRODUCT.md](PRODUCT.md) for architecture. Use synthetic data in tests, screenshots and issues; never commit browser profiles, authentication state or review backups.
+**80 tests** and syntax checks pass. See [PRODUCT.md](PRODUCT.md) for architecture. Use synthetic data in tests, screenshots and issues; never commit browser profiles, authentication state or review backups.
 
 ## License
 

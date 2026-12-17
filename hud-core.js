@@ -6,7 +6,7 @@
     try {
       const url=new URL(raw,base);
       if(url.origin!=='https://photos.google.com')return null;
-      const match=url.pathname.match(/^\/(?:u\/(\d+)\/)?(?:album\/[^/]+\/)?photo\/([A-Za-z0-9_-]+)\/?$/);
+      const match=url.pathname.match(/^\/(?:u\/(\d+)\/)?(?:(?:album|search)\/[^/]+\/)?photo\/([A-Za-z0-9_-]+)\/?$/);
       if(!match)return null;
       return {id:match[2],slot:match[1]||'0',url:`${url.origin}/u/${match[1]||'0'}/photo/${match[2]}`};
     }catch{return null;}
@@ -65,5 +65,25 @@
     try{const url=new URL(raw,base);return {scheme:url.protocol,hostname:url.hostname,origin:url.origin};}
     catch{return {scheme:'unknown',hostname:'',origin:''};}
   }
-  globalThis.PhotoReviewHUDCore={PREFIX,RESUME_PREFIX,BADGE_KEY,resumeKey,resumePoint,identity,libraryName,key,record,matches,OPACITY,validOpacity,validVersion,newerVersion,LIBRARIES_KEY,libraryNames,activeReviews,reviewStamp,LIBRARY_PREFIX,libraryKey,libraryStamp,pinSourceShape};
+  // Read calendar days as displayed. Never guess a year or a numeric locale.
+  function mediaInfo(labels,hasVideo=false){
+    const days=new Set(),kinds=new Set();
+    const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+    function add(y,m,d){
+      const day=[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+      const dt=new Date(day+'T00:00:00Z');
+      if(Number.isFinite(+dt)&&dt.toISOString().slice(0,10)===day)days.add(day);
+    }
+    for(const label of labels){
+      if(!label)continue;
+      if(/^(?:select(?:ed)?[ ,:]*)?(?:video\b|影片|視頻|视频)/i.test(label))kinds.add('video');
+      if(/^(?:select(?:ed)?[ ,:]*)?(?:photo\b|image\b|相片|照片)/i.test(label))kinds.add('photo');
+      for(const [,y,m,d] of label.matchAll(/(?:^|\D)(\d{4})(?:-|年\s*)(\d{1,2})(?:-|月\s*)(\d{1,2})(?!\d)/g))add(y,m,d);
+      for(const [,before,name,after,y] of label.matchAll(/\b(?:(\d{1,2})\s+)?(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(?:(\d{1,2}),?\s+)?(\d{4})\b/gi)){
+        if(Boolean(before)!==Boolean(after))add(y,months.indexOf(name.slice(0,3).toLowerCase())+1,before||after);
+      }
+    }
+    return {day:days.size===1?[...days][0]:null,kind:hasVideo?'video':kinds.size===1?[...kinds][0]:'unknown'};
+  }
+  globalThis.PhotoReviewHUDCore={mediaInfo,PREFIX,RESUME_PREFIX,BADGE_KEY,resumeKey,resumePoint,identity,libraryName,key,record,matches,OPACITY,validOpacity,validVersion,newerVersion,LIBRARIES_KEY,libraryNames,activeReviews,reviewStamp,LIBRARY_PREFIX,libraryKey,libraryStamp,pinSourceShape};
 })();

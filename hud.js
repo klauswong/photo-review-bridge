@@ -14,6 +14,7 @@
     button,input,select{font:inherit;color:inherit;accent-color:var(--accent)}button{min-height:34px;padding:6px 9px;border:1px solid var(--line);background:var(--control);border-radius:6px;cursor:pointer}button:hover{background:var(--hover)}button[aria-pressed=true],.primary{background:var(--accent);color:var(--pressed);border-color:var(--accent)}button.primary:hover,button[aria-pressed=true]:hover{background:var(--active-hover);color:var(--pressed)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
     input,select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--control);min-height:34px}input{caret-color:var(--ink)}label{display:block;font-weight:600;margin:8px 0 4px}.row>*{flex:1}#close,#expand{min-width:34px}#close{font-size:11px;padding:4px 6px;min-height:28px}#expand{background:var(--accent);color:var(--pressed);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #resume{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:7px;min-height:34px;border:1px solid var(--line);border-radius:6px;color:var(--link);text-decoration:none;font-size:12px;background:var(--control)}#resume:hover{background:var(--hover)}#resume[aria-disabled="true"]{opacity:.6;cursor:default}#review-badge{position:fixed;left:16px;bottom:16px;max-width:calc(100vw - 32px);padding:5px 9px;background:rgb(var(--surface)/var(--panel-alpha));color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:12px;pointer-events:none}#badge-option{display:flex;align-items:center;gap:7px;font-weight:400}#badge-option input{width:16px;min-height:16px;margin:0}#photo{font-size:12px;margin:2px 0 7px;color:var(--muted)}#message{font-size:11px;min-height:15px;margin:7px 0 0;overflow-wrap:anywhere}#message:empty{display:none}#message.error{color:var(--error)}#decisions{gap:4px}#decisions button{padding:6px 5px;font-size:12px}#decisions kbd{font-size:10px;margin-left:3px;opacity:.85}kbd{font:inherit;font-weight:600}
+    #batch{border-bottom:1px solid var(--line);padding-bottom:9px}#batch label{min-width:0}#batch input{min-width:0;font-size:12px}#batch select{margin-bottom:8px}#batch-count{font-size:12px;line-height:1.5}#batch-count:empty{display:none}
     #rating-buttons{display:flex;gap:4px}#rating-buttons button{flex:1;padding:5px;min-width:0}#rating-label{font-size:11px;color:var(--muted);margin:8px 0 4px}#selection{padding-top:1px}#select{width:100%;margin-top:4px}summary{cursor:pointer;margin-top:9px;font-size:12px;font-weight:600}#saved{max-height:180px;overflow:auto;margin:8px 0;padding-left:18px}#saved a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}#saved li{margin:7px 0}#library-line{font-size:12px;overflow-wrap:anywhere;margin-top:8px}#change{min-height:28px;padding:3px 6px;font-size:11px}#library-line span{font-weight:600}details .row{margin-top:8px}#backup{font-size:11px}
     fieldset{padding:0;margin:9px 0 0;border:0}legend{font-size:11px;font-weight:600;margin-bottom:4px}#rating-filters,#decision-filters{display:flex;flex-wrap:wrap;gap:4px}#rating-filters label,#decision-filters label{display:flex;align-items:center;gap:3px;min-height:32px;margin:0;padding:3px 4px;font-size:12px;font-weight:400;cursor:pointer}#rating-filters input,#decision-filters input{width:14px;height:14px;min-height:0;margin:0;padding:0}#opacity{padding:0;border:0;width:100%;background:transparent}#opacity-label{display:flex;justify-content:space-between;font-size:12px}#shortcuts{margin:8px 0;padding:0;list-style:none;color:var(--muted);font-size:12px}#shortcuts li{margin:5px 0}#native-nav{font-size:11px;color:var(--muted);margin:7px 0 0}
     svg{width:17px;height:17px;flex:none;pointer-events:none}.header-actions{display:flex;gap:5px}.icon-button{width:32px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;padding:5px}#decisions button,#rating-buttons button,#compare-controls button{display:flex;align-items:center;justify-content:center;gap:5px}#rating-buttons button.rated svg{fill:currentColor}#compare-controls{margin-top:10px}#compare-controls button{font-size:11px;padding:5px;min-width:0}#compare-controls button svg{width:14px;height:14px}#hud-library{margin:7px 0 0}#quick-library{font-size:11px;min-height:28px;padding:4px}#reset-confirm{margin-top:10px;padding-top:4px}#reset-description{font-weight:600}#pin-diagnostics{width:100%;height:130px;font-size:11px;color:var(--ink);background:var(--control);border:1px solid var(--line);border-radius:6px;margin-top:6px}#copy-pin-diagnostics{font-size:11px;margin-top:6px}#reset-feedback:empty,#delete-feedback:empty{display:none}#delete-confirm{margin-top:10px}#delete-description{font-weight:600}#ratings-only{font-size:11px;min-height:28px;margin-top:4px}
@@ -41,6 +42,15 @@
       <button id="copy-pin-diagnostics" hidden>Copy pin details</button><textarea id="pin-diagnostics" aria-label="Redacted pin details" readonly hidden></textarea>
       <a id="resume" hidden>${icon('resume')}<span>Resume review</span></a>
       <div id="hud-library"><select id="quick-library" aria-label="Local review library"></select></div>
+      <details id="batch"><summary>Photo &amp; video batch</summary>
+        <p class="hint">Scan this grid independently of ratings. Leave dates blank to include every day.</p>
+        <div class="row"><label>From<input type="date" id="from"></label><label>Through<input type="date" id="through"></label></div>
+        <label for="kind">Include</label><select id="kind"><option value="all">Photos &amp; videos</option><option value="photo">Photos only</option><option value="video">Videos only</option></select>
+        <label for="batch-area">Scan</label><select id="batch-area"><option value="loaded">Loaded items only</option><option value="scroll">Scroll through this view</option></select>
+        <div class="row"><button id="preview">Preview batch</button><button id="apply-batch" class="primary" disabled>Select batch</button></div>
+        <p id="batch-count" role="status"></p><button id="batch-stop" hidden>Stop</button>
+        <p class="hint">Existing selections stay. Check the Google Photos count before using Download or Add to album.</p>
+      </details>
       <div id="selection"><fieldset><legend>Decision · optional</legend><div id="decision-filters"><label><input type="checkbox" value="accept">Accepted</label><label><input type="checkbox" value="reject" checked>Rejected</label><label><input type="checkbox" value="unreviewed">Unreviewed</label></div><button id="ratings-only">Ratings only</button><p id="decision-help" class="hint">No decisions checked means any decision.</p></fieldset>
       <fieldset><legend>Ratings · combine any</legend><div id="rating-filters"><label><input type="checkbox" value="0" checked>Unrated</label><label><input type="checkbox" value="1" checked>1</label><label><input type="checkbox" value="2" checked>2</label><label><input type="checkbox" value="3" checked>3</label><label><input type="checkbox" value="4" checked>4</label><label><input type="checkbox" value="5" checked>5</label></div></fieldset>
       <p id="counts" class="hint"></p><button id="select" class="primary">Select matches & scroll</button><button id="stop" hidden>Stop selection</button><p class="hint">Scans this view up to twice to find matches and checks the count. Existing selections stay; nothing is moved or deleted.</p></div>
@@ -161,6 +171,7 @@
   function render(){
     renderMinimized();
     if(resetSnapshot&&!busy&&(resetSnapshot.library!==library||resetSnapshot.stamp!==C.reviewStamp([...reviews.values()]))){resetSnapshot=null;$('reset-confirm').hidden=true;resetFeedback('Reviews changed while confirmation was open. Check the updated count before clearing.',true);say('Reviews changed while confirmation was open. Check the updated count before clearing.',true);}
+    batchControls();
     $('setup').hidden=Boolean(library);$('workspace').hidden=!library;
     renderLibraryChoices();
     if(deleteSnapshot&&!busy&&(deleteSnapshot.library!==library||deleteSnapshot.stamp!==C.libraryStamp([...reviews.values()]))){deleteSnapshot=null;$('delete-confirm').hidden=true;deleteFeedback('This library changed. Check the updated count before deleting.',true);}
@@ -181,7 +192,7 @@
     $('settings-library-form').querySelector('button').disabled=busy;$('refresh-plugin').disabled=busy||refreshing;for(const input of root.querySelectorAll('#rating-filters input,#decision-filters input'))input.disabled=busy;$('export').disabled=busy;$('import').disabled=busy;$('update').disabled=busy||refreshing;
     const selectedDecisions=decisions(),selectedRatings=ratings(),matches=matchingReviews(selectedDecisions,selectedRatings),grid=cards(),loaded=[...grid].filter(([id])=>C.matches(reviews.get(id),selectedDecisions,selectedRatings));
     $('counts').textContent=`${matches.length} saved matches · ${loaded.length} matches in the loaded grid`;
-    $('select').disabled=busy||Boolean(photo)||!selectedRatings.length||(!loaded.length&&!matches.length);$('stop').hidden=!busy;
+    $('select').disabled=busy||Boolean(photo)||!selectedRatings.length||(!loaded.length&&!matches.length);$('stop').hidden=!busy||batchRunning;
     $('saved-title').textContent=`Saved matches (${matches.length})`;$('saved').replaceChildren();
     for(const value of matches.slice(0,100)){
       const li=document.createElement('li'),a=document.createElement('a');
@@ -349,32 +360,80 @@
     const page=document.scrollingElement;
     return page&&page.scrollHeight>page.clientHeight+2?page:null;
   }
-  $('select').onclick=async()=>{
+  let batch=null,batchRunning=false;
+  const batchKey=()=>JSON.stringify([location.href,library,$('from').value,$('through').value,$('kind').value,$('batch-area').value]);
+  function batchControls(){
+    $('batch').hidden=Boolean(C.identity(location.href));
+    if(batch&&batch.key!==batchKey()){batch=null;$('batch-count').textContent='Preview again in this view.';}
+    for(const name of ['from','through','kind','batch-area','preview'])$(name).disabled=busy;
+    $('apply-batch').disabled=busy||!batch?.ids.size;
+    $('apply-batch').textContent=batch?.ids.size?'Select '+batch.ids.size+(batch.ids.size===1?' match':' matches'):'Select batch';
+    $('batch-stop').hidden=!batchRunning;
+  }
+  function readMedia(entry){
+    const {anchor}=entry,control=checkbox(entry);
+    const nodes=[anchor,control,...anchor.querySelectorAll('[aria-label],img,time')].filter(Boolean);
+    const labels=nodes.flatMap(n=>[n.getAttribute('aria-label'),n.getAttribute('alt'),n.getAttribute('datetime')]);
+    return C.mediaInfo(labels,Boolean(anchor.querySelector('video')));
+  }
+  function previewItem(plan,id,entries){
+    if(entries.length!==1){plan.blocked++;return;}
+    const {day,kind}=readMedia(entries[0]);
+    if((plan.from||plan.through)&&!day){plan.undated++;return;}
+    if((plan.from&&day<plan.from)||(plan.through&&day>plan.through))return;
+    if(plan.kind!=='all'&&kind!==plan.kind){if(kind==='unknown')plan.untyped++;return;}
+    const check=checkbox(entries[0]);
+    if(check&&checked(check))plan.already++;
+    plan.ids.add(id);plan[kind]++;
+  }
+  for(const name of ['from','through','kind','batch-area'])$(name).oninput=batchControls;
+  $('batch-stop').onclick=$('stop').onclick;
+  $('preview').onclick=()=>{
+    if(busy)return;
+    const from=$('from').value,through=$('through').value;
+    batch=null;batchControls();
+    if(!$('from').validity.valid||!$('through').validity.valid||(from&&through&&from>through)){
+      $('batch-count').textContent='Enter valid dates in chronological order.';return;
+    }
+    const plan={loaded:$('batch-area').value==='loaded',already:0,key:batchKey(),from,through,kind:$('kind').value,ids:new Set(),photo:0,video:0,unknown:0,undated:0,untyped:0,blocked:0};
+    $('batch-count').textContent='Scanning this view without selecting…';
+    scanGrid(plan,true);
+  };
+  $('apply-batch').onclick=()=>{if(batch?.ids.size&&batch.key===batchKey())scanGrid(batch,false);};
+  $('select').onclick=()=>scanGrid(null,false);
+  async function scanGrid(plan,preview){
+
     if(busy||!library||C.identity(location.href))return;
-    const selectedDecisions=decisions(),selectedRatings=ratings();if(!selectedRatings.length)return;
+    const selectedDecisions=decisions(),selectedRatings=ratings();if(!plan&&!selectedRatings.length)return;
     const start=location.href,scope=library,snapshot=new Map(reviews),began=Date.now();
-    const targets=new Set([...snapshot.values()].filter(r=>C.matches(r,selectedDecisions,selectedRatings)).map(r=>r.id));
-    const openEnded=selectedRatings.includes(0)&&(!selectedDecisions.length||selectedDecisions.includes('unreviewed'));
+    const targets=plan?plan.ids:new Set([...snapshot.values()].filter(r=>C.matches(r,selectedDecisions,selectedRatings)).map(r=>r.id));
+    const openEnded=plan?preview:selectedRatings.includes(0)&&(!selectedDecisions.length||selectedDecisions.includes('unreviewed'));
     if(targets.size>10000){say('Too many matches for one scan. Narrow the review filters and try again.',true);return;}
     const seen=new Set(),added=new Set(),existing=new Set(),unsupported=new Set(),attempted=new Set(),lost=new Set();
     const cancelled=()=>stopping||location.href!==start||library!==scope;
     const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     let reason='',passes=0,quiet=0,viewPass=1,scroller=null,startedAtTop=false;
-    busy=true;stopping=false;render();say(`Selecting matches · 0 of ${targets.size} saved targets confirmed…`);
+    batchRunning=Boolean(plan);
+    if(plan&&!preview)$('batch-count').textContent='Selecting previewed items…';
+    busy=true;stopping=false;render();say(preview?'Previewing media…':`Selecting matches · 0 of ${targets.size} saved targets confirmed…`);
     try{
       while(passes++<120&&Date.now()-began<120000&&seen.size<10000){
         if(cancelled()){reason='Stopped';break;}
         const beforeSeen=seen.size,grid=cards();
         for(const [id,entries]of grid){
           if(Date.now()-began>=120000||(!seen.has(id)&&seen.size>=10000)){reason='Scan limit reached';break;}
-          seen.add(id);if(!C.matches(snapshot.get(id),selectedDecisions,selectedRatings))continue;targets.add(id);
+          if(preview&&!seen.has(id))previewItem(plan,id,entries);
+          seen.add(id);
+          if(preview)continue;
+          if(plan ? !targets.has(id) : !C.matches(snapshot.get(id),selectedDecisions,selectedRatings))continue;
+          targets.add(id);
           if(cancelled()){reason='Stopped';break;}
           const control=entries.length===1&&checkbox(entries[0]);
           if(added.has(id)||existing.has(id)){
             if(control&&!checked(control))lost.add(id);
             continue;
           }
-          if(!control||control.disabled||control.getAttribute('aria-disabled')==='true'){unsupported.add(id);continue;}
+          if(!control||!control.isConnected||C.identity(entries[0].anchor.href,location.href)?.id!==id||control.disabled||control.getAttribute('aria-disabled')==='true'){unsupported.add(id);continue;}
           unsupported.delete(id);
           if(checked(control)){existing.add(id);continue;}
           if(attempted.has(id))continue;
@@ -386,22 +445,26 @@
             await pause(100);
           }
           if(!confirmed){unsupported.add(id);reason=cancelled()?'Stopped':'Stopped after an unconfirmed click';break;}
-          added.add(id);say(`Selecting · ${added.size+existing.size} of ${targets.size} targets confirmed · ${seen.size} photos encountered…`);
+          added.add(id);
+          if(plan)$('batch-count').textContent=`Selecting · ${added.size+existing.size} of ${targets.size} confirmed`;
+          say(`Selecting · ${added.size+existing.size} of ${targets.size} targets confirmed · ${seen.size} items encountered…`);
           await pause(40);
         }
         if(reason||cancelled()){reason=reason||'Stopped';break;}
         if(lost.size){reason='Stopped because some selections changed';break;}
         if(!openEnded&&added.size+existing.size===targets.size){reason='All saved targets confirmed';break;}
+        if(plan?.loaded){reason='Loaded items only';break;}
         scroller=scrollTarget();
         if(!scroller){reason='No further scrollable photos';break;}
         const oldHeight=scroller.scrollHeight,oldTop=scroller.scrollTop;
         const atBottom=oldTop+scroller.clientHeight>=oldHeight-2;
         const loading=[...document.querySelectorAll('[aria-busy="true"],[role="progressbar"]')].some(visible);
         if(startedAtTop&&atBottom&&seen.size===beforeSeen&&!loading)quiet++;else quiet=0;
-        if(quiet>=3){if(viewPass<2){viewPass++;quiet=0;scroller.scrollTop=0;say('Checking this view once more for missing matches…');await pause(250);continue;}reason='Finished two scans of this view';break;}
+        if(quiet>=3){if(!preview&&viewPass<2){viewPass++;quiet=0;scroller.scrollTop=0;say('Checking this view once more for missing matches…');await pause(250);continue;}reason=preview?'Reached the end of this view':'Finished two scans of this view';break;}
         if(!startedAtTop){scroller.scrollTop=0;startedAtTop=true;}
         else scroller.scrollTop+=Math.max(180,scroller.clientHeight*.75);
-        say(`Loading more photos · ${added.size+existing.size} of ${targets.size} targets confirmed · ${seen.size} encountered…`);
+        if(preview)$('batch-count').textContent=`Previewing · ${seen.size} encountered · ${targets.size} matches`;
+        else say(`Loading more items · ${added.size+existing.size} of ${targets.size} targets confirmed · ${seen.size} encountered…`);
         // Let lazy loading/rendering respond. An uncertain selection click is never retried.
         for(let tick=0;tick<6;tick++){
           await pause(250);if(cancelled())break;
@@ -409,12 +472,32 @@
         }
       }
       if(!reason)reason=cancelled()?'Stopped':'Scan limit reached';
+      if(preview){
+        const interrupted=cancelled()||plan.key!==batchKey();
+        if(!interrupted)batch=plan;
+        const parts=[`${targets.size} of ${seen.size} matched`];
+        if(plan.photo)parts.push(plan.photo+(plan.photo===1?' photo':' photos'));
+        if(plan.video)parts.push(plan.video+(plan.video===1?' video':' videos'));
+        if(plan.unknown)parts.push(`${plan.unknown} unclassified included`);
+        if(plan.already)parts.push(`${plan.already} already selected`);
+        if(plan.undated)parts.push(`Skipped for missing date (${plan.undated})`);
+        if(plan.untyped)parts.push(`Skipped for unknown type (${plan.untyped})`);
+        if(plan.blocked)parts.push(`Skipped ambiguous items (${plan.blocked})`);
+        if(reason==='Scan limit reached')parts.unshift('Partial scan');
+        if(!seen.size)parts.push('No readable links. Try a Google Photos grid.');
+        $('batch-count').textContent=interrupted?'Preview stopped. No selection made.':parts.join(' · ');
+        say('Preview only. Nothing selected.');return;
+      }
       const confirmed=added.size+existing.size-lost.size;
+      if(plan){
+        $('batch-count').textContent=`${confirmed===targets.size?'Selection checked':'Partial selection'} · ${confirmed} of ${targets.size} confirmed · ${added.size} new · ${existing.size} already selected.`;
+        batch=null;
+      }
       const notAttempted=Math.max(0,targets.size-added.size-existing.size-unsupported.size);
       const missing=[...targets].filter(id=>!seen.has(id)).length;
       say(`${reason}. Count check: ${confirmed} of ${targets.size} target matches confirmed · ${added.size} newly selected · ${existing.size} already selected · ${unsupported.size} unsupported or unconfirmed${notAttempted?` · ${notAttempted} not attempted`:''}${missing?` · ${missing} not found in this view`:''}${lost.size?` · ${lost.size} selections changed`:''}. ${openEnded?'Unrated/unreviewed counts cover encountered photos only. ':''}${confirmed<targets.size?'Partial result; missing photos may be outside this view. ':''}Existing selections were kept.`);
-    }catch(error){log('select-grid',error);say(`Selection stopped. Count check: ${added.size+existing.size-lost.size} of ${targets.size} targets confirmed. Check Google Photos before continuing.`,true);}
-    finally{busy=false;stopping=false;render();}
+    }catch(error){if(plan&&!preview){batch=null;$('batch-count').textContent='Stopped. Check Google Photos before continuing.';}if(preview){$('batch-count').textContent='Preview failed. Nothing selected.';say('Try a smaller grid.',true);return;}log('select-grid',error);say(`Selection stopped. Count check: ${added.size+existing.size-lost.size} of ${targets.size} targets confirmed. Check Google Photos before continuing.`,true);}
+    finally{batchRunning=false;busy=false;stopping=false;render();}
   };
   $('export').onclick=()=>{
     try{const blob=new Blob([JSON.stringify({format:'photo-review-hud',version:1,library,reviews:[...reviews.values()]},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='photo-review-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Review backup downloaded. It includes photo links; keep it private.');}

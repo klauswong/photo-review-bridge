@@ -50,6 +50,10 @@ Selection freezes matching saved IDs and operates through readable rendered phot
 
 Stop after all known targets are confirmed, two complete sweeps, or the backup limits of 120 steps, two minutes and 10,000 encountered IDs. Route/library changes and Stop interrupt the scan. Missing targets may belong to another album/view and must produce a partial count. Unrated/unreviewed searches can include previously unknown photos; their totals cover encountered items only.
 
+### Media batches
+
+A separate grid panel previews rendered media, optionally scrolling once through the current view. Preview takes no selection action. It freezes IDs in tab memory until selection, filter changes, library changes or navigation. Mixed mode includes items without a reliable type. Date bounds are inclusive and use the displayed calendar day. The existing confirmation and scroll limits apply when selecting. Download and album actions remain manual.
+
 ## Local updates
 
 Check the unpacked extension's own manifest on visible startup/focus and each visible minute, with a debounce. Show the HUD update control only for a verified newer version. Settings retains manual refresh and stale-context recovery.

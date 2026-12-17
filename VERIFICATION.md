@@ -10,7 +10,7 @@ npm test
 npm run check
 ```
 
-The current source passed **76 tests** and syntax checks. A minimized-shortcut regression failed before the v0.4.8 change and passes afterward. The Vim-navigation regression also failed before implementation and passes afterward, covering expanded/hidden navigation, keyboard guards and navigation during a delayed save. Tests use synthetic photo identifiers, filenames, account slots, image data and service responses.
+The v0.4.11 source passed **76 tests** and syntax checks. A minimized-shortcut regression failed before the v0.4.8 change and passes afterward. The Vim-navigation regression also failed before implementation and passes afterward, covering expanded/hidden navigation, keyboard guards and navigation during a delayed save. Tests use synthetic photo identifiers, filenames, account slots, image data and service responses.
 
 Coverage includes:
 
@@ -53,3 +53,7 @@ The focus-triggered version check was exercised with a DOM focus event in headle
 Synthetic browser tests do not establish compatibility with every live Google Photos account, layout, language, content-security policy or virtualized grid. Actual photo rendering and selection should be checked with a small live pilot. Web identifiers and DOM controls can change without notice.
 
 This document records functional verification, not a full security audit. Public evidence must use synthetic images and data. Authentication, private handovers, original session logs and local screenshot paths belong outside the project.
+
+## v0.5.0 Mac batch workflow
+
+80 automated tests and syntax checks passed on Linux with Node 24. Added coverage for date formats, inclusive mixed batches, type filters, existing selections, cancellation and manual review of a video route. Chromium with a temporary profile and synthetic Google Photos page selected A and C by decision, then included B from a dated mixed batch while keeping C. Live Google Photos and macOS remain unverified.

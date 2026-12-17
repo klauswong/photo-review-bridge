@@ -1,7 +1,7 @@
 {
   "name": "photo-review-bridge",
   "private": true,
-  "version": "0.4.11",
+  "version": "0.5.0",
   "type": "module",
   "engines": {
     "node": ">=24"

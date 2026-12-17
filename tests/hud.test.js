@@ -443,3 +443,56 @@ test('HUD remembers the last photo, resumes from the grid after reload, and offe
     try{assert.equal(g.$('resume').hidden,false);assert.equal(g.$('resume').href,'https://photos.google.com/u/2/album/DEMO/photo/A');assert.equal(g.$('badge-enabled').checked,false);}finally{g.dom.window.close();}
   }finally{f.dom.window.close();}
 });
+
+test('media labels retain displayed dates and reject ambiguous or impossible days',()=>{
+  assert.deepEqual(C.mediaInfo(['Video - Dec 11, 2026, 1:05 PM']),{day:'2026-12-11',kind:'video'});
+  assert.deepEqual(C.mediaInfo(['相片 2026年12月11日']),{day:'2026-12-11',kind:'photo'});
+  assert.equal(C.mediaInfo(['Photo - 11 December 2026']).day,'2026-12-11');
+  assert.equal(C.mediaInfo(['2026-02-30']).day,null);
+  assert.equal(C.mediaInfo(['2026-02-20','2026-02-21']).day,null);
+  assert.equal(C.mediaInfo(['12/11/2026']).day,null);
+  assert.equal(C.mediaInfo(['2026-12-31T23:30:00-08:00']).day,'2026-12-31');
+  assert.equal(C.identity('https://photos.google.com/u/2/search/trip/photo/XYZ').id,'XYZ');
+});
+
+test('preview selects inclusive mixed media separately from ratings and preserves other selections',async t=>{
+  const f=await fixture('/u/2/photos');t.after(()=>f.dom.window.close());await f.library();
+  const main=f.window.document.querySelector('main');
+  const labels=['Video - Dec 9, 2026','Photo - Dec 10, 2026','Video - Dec 11, 2026','Photo - yesterday','Dec 10, 2026'];
+  main.innerHTML=labels.map((label,i)=>`<article><a href="${url('X'+i)}" aria-label="${label}">item</a><button role="checkbox" aria-checked="${i===0||i===1}"></button></article>`).join('');
+  const checks=[...main.querySelectorAll('button')],clicks=[];
+  checks.forEach((b,i)=>b.onclick=()=>{clicks.push(i);b.setAttribute('aria-checked','true');});
+  f.$('from').value='2026-12-10';f.$('through').value='2026-12-11';
+  f.$('preview').click();
+  assert.match(f.$('batch-count').textContent,/3 of 5 matched · 1 photo · 1 video · 1 unclassified included · 1 already selected/);
+  assert.match(f.$('batch-count').textContent,/missing date \(1\)/);
+  assert.deepEqual(clicks,[]);
+  f.$('apply-batch').click();
+  for(let i=0;i<30&&f.$('preview').disabled;i++)await new Promise(r=>setTimeout(r,10));
+  assert.deepEqual(clicks,[2,4]);assert.match(f.$('batch-count').textContent,/3 of 3 confirmed/);
+  assert.equal(f.root.querySelector('#decision-filters [value=reject]').checked,true);
+  f.$('kind').value='video';f.$('preview').click();assert.match(f.$('batch-count').textContent,/1 of 5 matched · 1 video/);
+  f.$('kind').value='photo';f.$('kind').dispatchEvent(new f.window.Event('input'));assert.ok(f.$('apply-batch').disabled);
+  f.$('preview').click();assert.match(f.$('batch-count').textContent,/1 of 5 matched · 1 photo/);
+  f.$('from').value='2026-12-12';f.$('preview').click();assert.ok(f.$('apply-batch').disabled);
+});
+
+test('batch scroll preview stops without clicking or leaving a selectable partial snapshot',async t=>{
+  const f=await fixture('/u/2/photos');t.after(()=>f.dom.window.close());await f.library();
+  const main=f.window.document.querySelector('main');
+  main.innerHTML=`<article><a href="${url('VID')}" aria-label="Video">item</a><button role="checkbox" aria-checked="false"></button></article>`;
+  main.style.overflowY='auto';
+  Object.defineProperties(main,{clientHeight:{value:200},scrollHeight:{value:800}});
+  let clicks=0;main.querySelector('button').onclick=()=>clicks++;
+  f.$('batch-area').value='scroll';f.$('preview').click();f.$('batch-stop').click();
+  await new Promise(r=>setTimeout(r,350));
+  assert.equal(clicks,0);assert.ok(f.$('apply-batch').disabled);assert.match(f.$('batch-count').textContent,/Preview stopped/);
+});
+test('manual reviews work on video viewer links in a search',async t=>{
+  const f=await fixture('/u/2/search/movies/photo/VID');t.after(()=>f.dom.window.close());await f.library();
+  f.window.document.querySelector('main').innerHTML='<video controls></video>';
+  f.root.querySelector('[data-decision="accept"]').click();await f.settle();
+  f.root.querySelector('[data-stars="5"]').click();await f.settle();
+  const review=f.storage.data[C.key('Personal','VID')];
+  assert.equal(review.decision,'accept');assert.equal(review.stars,5);
+});
